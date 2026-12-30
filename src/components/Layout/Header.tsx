@@ -5,8 +5,6 @@ import { CgTab } from 'react-icons/cg'
 import { FaCrown } from 'react-icons/fa'
 import { HiMenuAlt2 } from 'react-icons/hi'
 import { MdDoDisturbOff } from 'react-icons/md'
-import { RiDashboardHorizontalFill } from 'react-icons/ri'
-import { TfiLayoutColumn4Alt } from 'react-icons/tfi'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AvatarPlaceholder from 'src/assets/icons/avatar.svg?react'
 import StreakIcon from 'src/assets/icons/fire_icon.svg?react'
@@ -15,13 +13,14 @@ import { UserTags } from 'src/components/Elements/UserTags'
 import { useAuth } from 'src/features/auth'
 import { Changelog } from 'src/features/changelog'
 import { useRemoteConfigStore } from 'src/features/remoteConfig'
-import { trackDNDDisable, trackDisplayTypeChange } from 'src/lib/analytics'
+import { trackDNDDisable } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { useUiStore } from 'src/stores/ui'
 import { applyThemePreference } from 'src/utils/ThemeUtils'
 import { lazyImport } from 'src/utils/lazyImport'
 import { Button, CircleButton } from '../Elements'
 import { SearchEngineBar } from '../Elements/SearchBar/SearchEngineBar'
+import { LayoutMenu } from './LayoutMenu'
 
 const { DonateModal } = lazyImport(() => import('src/features/donate'), 'DonateModal')
 
@@ -31,17 +30,11 @@ export const Header = () => {
   const paywall = useRemoteConfigStore((state) => state.paywall)
   const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
   const setSettingsDrawerOpen = useUiStore((state) => state.setSettingsDrawerOpen)
-  const { theme, setDNDDuration, isDNDModeActive, layout, setLayout } = useUserPreferences()
+  const { theme, setDNDDuration, isDNDModeActive } = useUserPreferences()
   const navigate = useNavigate()
   const location = useLocation()
 
   useEffect(() => applyThemePreference(theme), [theme])
-
-  const onLayoutChange = useCallback(() => {
-    const newLayout = layout === 'cards' ? 'grid' : 'cards'
-    trackDisplayTypeChange(newLayout)
-    setLayout(newLayout)
-  }, [layout, setLayout])
 
   const onSettingsClick = useCallback(() => navigate('/settings/general'), [navigate])
 
@@ -93,9 +86,7 @@ export const Header = () => {
           <CircleButton onClick={onSettingsClick}>
             <BsFillGearFill />
           </CircleButton>
-          <CircleButton onClick={onLayoutChange}>
-            {layout === 'cards' ? <RiDashboardHorizontalFill /> : <TfiLayoutColumn4Alt />}
-          </CircleButton>
+          <LayoutMenu />
           <CircleButton onClick={() => navigate('/settings/bookmarks')}>
             <BsFillBookmarksFill />
           </CircleButton>

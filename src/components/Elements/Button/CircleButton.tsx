@@ -19,6 +19,9 @@ type CircleButtonProps = {
   size?: keyof typeof sizes
   variant?: keyof typeof variants
   children: React.ReactNode
+  label?: string
+  /** Id of the native popover this button toggles. */
+  popoverTarget?: string
 }
 
 export const CircleButton = ({
@@ -28,6 +31,8 @@ export const CircleButton = ({
   isLoading,
   className,
   children,
+  label,
+  popoverTarget,
 }: CircleButtonProps) => {
   return (
     <button
@@ -42,6 +47,9 @@ export const CircleButton = ({
         isLoading && 'pointer-events-none'
       )}
       type="button"
+      aria-label={label}
+      title={label}
+      popoverTarget={popoverTarget}
       onClick={onClick}>
       {isLoading ? <Spinner size="small" /> : children}
     </button>
