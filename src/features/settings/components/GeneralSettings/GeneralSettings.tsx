@@ -5,19 +5,18 @@ import { Footer } from 'src/components/Layout'
 import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayout'
 import {
   identifyUserLinksInNewTab,
-  identifyUserListingMode,
   identifyUserTheme,
-  trackListingModeSelect,
   trackTabTarget,
   trackThemeSelect,
 } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Theme } from 'src/types'
-import { SettingsField, SettingsToggle } from '../ui'
+import { DensityControl } from '../LayoutControls'
+import { SettingsField, SettingsRadioGroup, SettingsToggle } from '../ui'
 import { DeleteAccount } from '../UserSettings/DeleteAccount'
 import { UserInfo } from '../UserSettings/UserInfo'
-import { CardsNumberSettings } from './CardsNumberSettings'
 import { DNDSettings } from './DNDSettings'
+import { GridSettings } from './GridSettings'
 import { LayoutSettings } from './LayoutSettings'
 
 const themeOptions: Array<{ value: Theme; label: string; icon: React.ReactNode }> = [
@@ -29,11 +28,9 @@ const themeOptions: Array<{ value: Theme; label: string; icon: React.ReactNode }
 export const GeneralSettings = () => {
   const {
     openLinksNewTab,
-    listingMode,
     theme,
     showReadPosts,
     setTheme,
-    setListingMode,
     setOpenLinksNewTab,
     setShowReadPosts,
   } = useUserPreferences()
@@ -42,13 +39,6 @@ export const GeneralSettings = () => {
     trackTabTarget(checked)
     identifyUserLinksInNewTab(checked)
     setOpenLinksNewTab(checked)
-  }
-
-  const onListingModeChange = (checked: boolean) => {
-    const value = checked ? 'compact' : 'normal'
-    trackListingModeSelect(value)
-    identifyUserListingMode(value)
-    setListingMode(value)
   }
 
   const onThemeChange = (newTheme: Theme) => {
@@ -65,32 +55,15 @@ export const GeneralSettings = () => {
       <div>
         <UserInfo />
         <LayoutSettings />
-        <CardsNumberSettings />
+        <GridSettings />
 
         <SettingsField title="Theme">
-          <div className="flex flex-wrap gap-2">
-            {themeOptions.map((option) => (
-              <label
-                key={option.value}
-                className={
-                  theme === option.value
-                    ? 'flex cursor-pointer select-none items-center gap-2 rounded-full border border-button-bg bg-button-bg px-4 py-1.5 text-sm font-medium text-button-fg'
-                    : 'flex cursor-pointer select-none items-center gap-2 rounded-full border border-card-border bg-transparent px-4 py-1.5 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary'
-                }
-              >
-                <input
-                  className="sr-only"
-                  type="radio"
-                  name="theme"
-                  value={option.value}
-                  checked={theme === option.value}
-                  onChange={() => onThemeChange(option.value)}
-                />
-                {option.icon}
-                <span>{option.label}</span>
-              </label>
-            ))}
-          </div>
+          <SettingsRadioGroup
+            label="Theme"
+            options={themeOptions}
+            value={theme}
+            onChange={onThemeChange}
+          />
         </SettingsField>
 
         <SettingsField title="Open links in a new tab">
@@ -109,12 +82,8 @@ export const GeneralSettings = () => {
           />
         </SettingsField>
 
-        <SettingsField title="Compact mode">
-          <SettingsToggle
-            checked={listingMode === 'compact'}
-            onChange={onListingModeChange}
-            ariaLabel="Toggle compact mode"
-          />
+        <SettingsField title="Density">
+          <DensityControl />
         </SettingsField>
 
         <DNDSettings />
