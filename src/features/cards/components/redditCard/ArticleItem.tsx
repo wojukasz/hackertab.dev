@@ -5,6 +5,7 @@ import { MdAccessTime } from 'react-icons/md'
 import { VscTriangleUp } from 'react-icons/vsc'
 import {
   CardItemWithActions,
+  DenseItem,
   CardCompactCounter,
   CardLink,
   PostMetadata,
@@ -27,6 +28,20 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
     }
     return null
   }, [item.url])
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        points={{ icon: <VscTriangleUp />, value: item.points_count, label: 'upvotes', color: '#fa481d' }}
+        comments={{ count: item.comments_count, url: item.canonical_url }}
+        details={subReddit ? [{ label: `r/${subReddit}` }] : []}
+        publishedAt={item.published_at}
+        tags={item.tags}
+      />
+    )
+  }
 
   return (
     <CardItemWithActions

@@ -20,7 +20,7 @@ import { PostActionsContext } from './PostActionsContext'
 export const POST_ACTION_BUTTON_CLASS =
   'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-lg text-card-action-fg transition-colors duration-150 hover:bg-card-focus hover:text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:size-9'
 
-type CardItemWithActionsProps = {
+export type CardItemWithActionsProps = {
   item: {
     title: string
     url: string

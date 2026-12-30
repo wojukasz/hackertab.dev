@@ -1,6 +1,7 @@
 import { identify, Identify, init, track } from '@amplitude/analytics-browser'
 import { ANALYTICS_ENDPOINT, ANALYTICS_SDK_KEY, LS_ANALYTICS_ID_KEY } from 'src/config'
 import { useUserPreferences } from 'src/stores/preferences'
+import { ListingMode } from 'src/types'
 import { isDevelopment } from 'src/utils/Environment'
 import { getAppVersion } from 'src/utils/Os'
 import AppStorage from './localStorage'
@@ -219,7 +220,7 @@ export const trackSourceRemove = (sourceName: string) => {
   })
 }
 
-export const trackListingModeSelect = (listingMode: 'compact' | 'normal') => {
+export const trackListingModeSelect = (listingMode: ListingMode) => {
   trackEvent({
     object: Objects.LISTING_MODE,
     verb: Verbs.SELECT,
@@ -452,7 +453,7 @@ export const identifyUserLanguages = (languages: string[]) => {
   identifyUserProperty(Attributes.LANGUAGES, languages)
 }
 
-export const identifyUserListingMode = (listingMode: 'compact' | 'normal') => {
+export const identifyUserListingMode = (listingMode: ListingMode) => {
   identifyUserProperty(Attributes.LISTING_MODE, listingMode)
 }
 export const identifyUserCards = (sources: string[]) => {

@@ -6,6 +6,8 @@ import { LiaCalendarPlus } from 'react-icons/lia'
 import { MdAccessTime } from 'react-icons/md'
 import {
   CardItemWithActions,
+  DenseItem,
+  CardItemWithActionsProps,
   POST_ACTION_BUTTON_CLASS,
   CardLink,
   CardMetaContainer,
@@ -111,33 +113,54 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
     })
   }, [])
 
+  const customActions: CardItemWithActionsProps['customActions'] = [
+    {
+      label: 'Add to Calendar',
+      Component: ({ onOpenChange }) => (
+        <Menu
+          menuButton={
+            <button type="button" className={POST_ACTION_BUTTON_CLASS} aria-label="Add to calendar" title="Add to calendar">
+              <LiaCalendarPlus />
+            </button>
+          }
+          portal={true}
+          onMenuChange={({ open }) => onOpenChange(open)}
+          transition
+          menuClassName={CARD_MENU_CLASS}
+          direction={'bottom'}
+          align="start"
+        >
+          {calendarProvidersMenu}
+        </Menu>
+      ),
+    },
+  ]
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        showBookmarkAction={false}
+        customActions={customActions}
+        details={[
+          ...(conferenceDate ? [{ icon: <MdAccessTime />, label: conferenceDate }] : []),
+          ...(conferenceLocation
+            ? [{ label: `${conferenceLocation.icon} ${conferenceLocation.label || ''}` }]
+            : []),
+          ...(differenceInDays < 0 ? [{ label: 'Ended' }] : []),
+        ]}
+        tags={item.tags}
+      />
+    )
+  }
+
   return (
     <CardItemWithActions
       source={analyticsTag}
       item={item}
       showBookmarkAction={false}
-      customActions={[
-        {
-          label: 'Add to Calendar',
-          Component: ({ onOpenChange }) => (
-            <Menu
-              menuButton={
-                <button type="button" className={POST_ACTION_BUTTON_CLASS} aria-label="Add to calendar" title="Add to calendar">
-                  <LiaCalendarPlus />
-                </button>
-              }
-              portal={true}
-              onMenuChange={({ open }) => onOpenChange(open)}
-              transition
-              menuClassName={CARD_MENU_CLASS}
-              direction={'bottom'}
-              align="start"
-            >
-              {calendarProvidersMenu}
-            </Menu>
-          ),
-        },
-      ]}
+      customActions={customActions}
       cardItem={
         <>
           <CardLink

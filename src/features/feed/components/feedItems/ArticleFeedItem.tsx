@@ -1,5 +1,5 @@
 import { MdAccessTime } from 'react-icons/md'
-import { CardItemWithActions, PostMetadata, CardMetaItem } from 'src/components/Elements'
+import { CardItemWithActions, DenseItem, PostMetadata, CardMetaItem } from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { ArticleFeedItemData, BaseItemPropsType } from 'src/types'
 import { format } from 'timeago.js'
@@ -9,6 +9,21 @@ import { FeedItemSource } from '../FeedItemSource'
 export const ArticleFeedItem = (props: BaseItemPropsType<ArticleFeedItemData>) => {
   const { item, analyticsTag, className } = props
   const { listingMode } = useUserPreferences()
+
+  if (listingMode === 'dense') {
+    return (
+      <div className={className}>
+        <DenseItem
+          item={item}
+          source={analyticsTag}
+          containerClassName="flex-1"
+          details={[{ label: <FeedItemSource source={item.source} /> }]}
+          publishedAt={item.date}
+          tags={item.tags}
+        />
+      </div>
+    )
+  }
 
   return (
     <div className={className}>

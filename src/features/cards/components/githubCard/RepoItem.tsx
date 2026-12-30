@@ -1,5 +1,6 @@
 import {
   CardItemWithActions,
+  DenseItem,
   CardLink,
   CardMetaContainer,
   CardMetaItem,
@@ -24,6 +25,36 @@ const RepoItem = ({
   analyticsTag,
 }: BaseItemPropsType<Repository>) => {
   const { listingMode } = useUserPreferences()
+  const rangeLabel = dateRange
+    ? dateRanges.find((d) => d.value === dateRange)?.label.toLowerCase()
+    : 'today'
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={{ title: `${item.owner}/${item.name}`, url: item.url, id: item.id.toString() }}
+        source={analyticsTag}
+        description={item.description}
+        points={{ icon: <VscStarFull />, value: item.stars_count, label: 'stars' }}
+        details={[
+          ...(item.stars_in_range
+            ? [{ label: `+${numberWithCommas(item.stars_in_range)} ${rangeLabel}` }]
+            : []),
+          ...(item.forks_count
+            ? [
+                {
+                  icon: <VscRepoForked />,
+                  label: numberWithCommas(item.forks_count),
+                  title: `${numberWithCommas(item.forks_count)} forks`,
+                },
+              ]
+            : []),
+        ]}
+        tags={[item.technology]}
+        language={selectedTag?.value}
+      />
+    )
+  }
 
   return (
     <CardItemWithActions
@@ -66,10 +97,7 @@ const RepoItem = ({
                 )}
                 {item.stars_in_range !== undefined && (
                   <CardMetaItem noWrap icon={<VscStarFull />}>
-                    {numberWithCommas(item.stars_in_range || 0)} stars{' '}
-                    {dateRange
-                      ? dateRanges.find((d) => d.value === dateRange)?.label.toLowerCase()
-                      : 'today'}
+                    {numberWithCommas(item.stars_in_range || 0)} stars {rangeLabel}
                   </CardMetaItem>
                 )}
                 {item.forks_count !== undefined && (

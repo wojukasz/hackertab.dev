@@ -18,7 +18,7 @@ export type SelectedTag = {
 
 export type Layout = 'grid' | 'cards'
 export type Theme = 'dark' | 'light' | 'system'
-export type ListingMode = 'normal' | 'compact'
+export type ListingMode = 'normal' | 'compact' | 'dense'
 
 export type BaseEntry = {
   id: string

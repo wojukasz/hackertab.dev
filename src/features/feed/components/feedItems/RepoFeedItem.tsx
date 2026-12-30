@@ -1,6 +1,7 @@
 import { VscRepoForked, VscStarFull } from 'react-icons/vsc'
 import {
   CardItemWithActions,
+  DenseItem,
   CardMetaContainer,
   CardMetaItem,
   PostMetadata,
@@ -19,6 +20,22 @@ export const RepoFeedItem = (props: BaseItemPropsType<GithubFeedItemData>) => {
   const { item, analyticsTag, className } = props
   const { listingMode } = useUserPreferences()
   const repoOwner = item.url.split('/')[3]
+  if (listingMode === 'dense') {
+    return (
+      <div className={className}>
+        <DenseItem
+          item={item}
+          source={analyticsTag}
+          containerClassName="flex-1"
+          description={item.description}
+          points={{ icon: <VscStarFull />, value: item.stars, label: 'stars' }}
+          details={[{ label: <FeedItemSource source="github" /> }]}
+          tags={item.tags}
+        />
+      </div>
+    )
+  }
+
   return (
     <div className={className}>
       <CardItemWithActions

@@ -1,6 +1,6 @@
 import { SiProducthunt } from 'react-icons/si'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions, CardMetaContainer, CardMetaItem, PostMetadata } from 'src/components/Elements'
+import { CardItemWithActions, DenseItem, CardMetaContainer, CardMetaItem, PostMetadata } from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, ProductHuntFeedItemData } from 'src/types'
 import { FeedItemHeader } from '../FeedItemHeader'
@@ -9,6 +9,22 @@ import { FeedItemSource } from '../FeedItemSource'
 export const ProductFeedItem = (props: BaseItemPropsType<ProductHuntFeedItemData>) => {
   const { item, analyticsTag, className } = props
   const { listingMode } = useUserPreferences()
+
+  if (listingMode === 'dense') {
+    return (
+      <div className={className}>
+        <DenseItem
+          item={item}
+          source={analyticsTag}
+          containerClassName="flex-1"
+          description={item.tagline}
+          points={{ icon: <VscTriangleUp />, value: item.votes_count, label: 'votes' }}
+          details={[{ label: <FeedItemSource source="producthunt" /> }]}
+          tags={item.tags}
+        />
+      </div>
+    )
+  }
 
   return (
     <div className={className}>

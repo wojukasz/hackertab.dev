@@ -3,6 +3,7 @@ import { MdAccessTime } from 'react-icons/md'
 import { VscTriangleUp } from 'react-icons/vsc'
 import {
   CardItemWithActions,
+  DenseItem,
   CardCompactCounter,
   CardLink,
   PostMetadata,
@@ -16,6 +17,19 @@ import { format } from 'timeago.js'
 
 const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
   const { listingMode } = useUserPreferences()
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        points={{ icon: <VscTriangleUp />, value: item.points_count, label: 'points', color: '#a91916' }}
+        comments={{ count: item.comments_count, url: item.canonical_url }}
+        publishedAt={item.published_at}
+        tags={item.tags}
+      />
+    )
+  }
 
   return (
     <CardItemWithActions

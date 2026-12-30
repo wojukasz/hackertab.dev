@@ -4,6 +4,7 @@ import { AdvBanner } from 'src/features/adv'
 import { useAuth } from 'src/features/auth'
 import { DesktopBreakpoint } from 'src/providers/DesktopBreakpoint'
 import { MobileBreakpoint } from 'src/providers/MobileBreakpoint'
+import { useUserPreferences } from 'src/stores/preferences'
 import { useUiStore } from 'src/stores/ui'
 import { CardPropsType } from 'src/types'
 
@@ -20,6 +21,7 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
     const { icon, label, badge } = meta
     const [canAdsLoad, setCanAdsLoad] = useState(true)
     const { user } = useAuth()
+    const isDense = useUserPreferences((state) => state.listingMode === 'dense')
     const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
 
     useEffect(() => {
@@ -43,7 +45,11 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
             </div>
           )}
         </MobileBreakpoint>
-        <div className="group/card-header relative hidden h-14 items-center justify-center gap-1.5 py-3 text-base font-normal text-card-header-fg hover:bg-[linear-gradient(90deg,var(--card-actions-shadow)_0%,transparent_34%)] md:flex">
+        <div
+          className={clsx(
+            'group/card-header relative hidden shrink-0 items-center justify-center gap-1.5 font-normal text-card-header-fg hover:bg-[linear-gradient(90deg,var(--card-actions-shadow)_0%,transparent_34%)] md:flex',
+            isDense ? 'h-9 border-b border-card-divider text-sm' : 'h-14 py-3 text-base'
+          )}>
           {knob}
           <span className="flex size-4">{icon}</span> {titleComponent || label}{' '}
           <DesktopBreakpoint>

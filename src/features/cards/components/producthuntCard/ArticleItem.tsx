@@ -1,12 +1,25 @@
 import { BiCommentDetail } from 'react-icons/bi'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem, PostMetadata } from 'src/components/Elements'
+import { CardItemWithActions, DenseItem, CardLink, CardMetaContainer, CardMetaItem, PostMetadata } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, Product } from 'src/types'
 
 const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Product>) => {
   const { listingMode } = useUserPreferences()
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        description={item.tagline}
+        points={{ icon: <VscTriangleUp />, value: item.votes_count, label: 'votes' }}
+        comments={{ count: item.comments_count }}
+        tags={item.tags}
+      />
+    )
+  }
 
   return (
     <CardItemWithActions

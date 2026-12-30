@@ -5,6 +5,7 @@ import { VscTriangleUp } from 'react-icons/vsc'
 import {
   CardCompactCounter,
   CardItemWithActions,
+  DenseItem,
   CardLink,
   PostMetadata,
   CardMetaItem,
@@ -17,6 +18,19 @@ import { format } from 'timeago.js'
 export const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, analyticsTag } = props
   const { listingMode } = useUserPreferences()
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        points={{ icon: <VscTriangleUp />, value: item.points_count, label: 'points', color: '#4799eb' }}
+        comments={{ count: item.comments_count }}
+        publishedAt={item.published_at}
+        tags={item.tags}
+      />
+    )
+  }
 
   return (
     <CardItemWithActions

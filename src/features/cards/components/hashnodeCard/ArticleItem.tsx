@@ -2,6 +2,7 @@ import { BiCommentDetail } from 'react-icons/bi'
 import {
   CardCompactCounter,
   CardItemWithActions,
+  DenseItem,
   CardLink,
   CardMetaContainer,
   CardMetaItem,
@@ -20,6 +21,20 @@ import { Attributes } from 'src/lib/analytics'
 const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, selectedTag, analyticsTag } = props
   const { listingMode } = useUserPreferences()
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        points={{ icon: <AiTwotoneHeart />, value: item.points_count, label: 'reactions' }}
+        comments={{ count: item.comments_count }}
+        publishedAt={item.published_at}
+        tags={item.tags}
+        language={selectedTag?.value}
+      />
+    )
+  }
 
   return (
     <CardItemWithActions

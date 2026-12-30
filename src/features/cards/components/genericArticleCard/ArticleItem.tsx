@@ -1,6 +1,7 @@
 import { MdAccessTime } from 'react-icons/md'
 import {
   CardItemWithActions,
+  DenseItem,
   CardLink,
   CardMetaContainer,
   CardMetaItem,
@@ -15,6 +16,18 @@ import { format } from 'timeago.js'
 const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, selectedTag, analyticsTag } = props
   const { listingMode } = useUserPreferences()
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        publishedAt={item.published_at}
+        tags={item.tags}
+        language={selectedTag?.value}
+      />
+    )
+  }
 
   return (
     <CardItemWithActions

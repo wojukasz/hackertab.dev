@@ -3,6 +3,7 @@ import { MdAccessTime, MdWavingHand } from 'react-icons/md'
 import {
   CardCompactCounter,
   CardItemWithActions,
+  DenseItem,
   CardLink,
   PostMetadata,
   CardMetaItem,
@@ -14,6 +15,20 @@ import { format } from 'timeago.js'
 
 const ArticleItem = ({ item, selectedTag, analyticsTag }: BaseItemPropsType<Article>) => {
   const { listingMode } = useUserPreferences()
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        points={{ icon: <MdWavingHand />, value: item.points_count, label: 'claps' }}
+        comments={{ count: item.comments_count }}
+        publishedAt={item.published_at}
+        tags={item.tags}
+        language={selectedTag?.value}
+      />
+    )
+  }
 
   return (
     <CardItemWithActions

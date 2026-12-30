@@ -1,14 +1,28 @@
 import { MdAccessTime } from 'react-icons/md'
-import { CardItemWithActions, CardLink, PostMetadata, CardMetaItem } from 'src/components/Elements'
+import { CardItemWithActions, DenseItem, CardLink, PostMetadata, CardMetaItem } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
+import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
 import { format } from 'timeago.js'
 
 const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, selectedTag, analyticsTag } = props
+  const { listingMode } = useUserPreferences()
   if (!item) {
     return null
   }
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        sourceType="rss"
+        publishedAt={item.published_at}
+        language={selectedTag?.value}
+      />
+    )
+  }
+
   return (
     <CardItemWithActions
       source={analyticsTag}

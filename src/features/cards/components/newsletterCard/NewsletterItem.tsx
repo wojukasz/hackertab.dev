@@ -2,6 +2,7 @@ import { HiCode, HiDocumentText, HiMail, HiPlay } from 'react-icons/hi'
 import { MdAccessTime } from 'react-icons/md'
 import {
   CardItemWithActions,
+  DenseItem,
   CardLink,
   CardMetaContainer,
   CardMetaItem,
@@ -32,6 +33,19 @@ export const NewsletterItem = ({ item, analyticsTag }: BaseItemPropsType<Article
     [Attributes.TITLE]: item.title,
     [Attributes.LINK]: item.url,
     [Attributes.SOURCE]: analyticsTag,
+  }
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        description={item.description}
+        details={[contentType]}
+        publishedAt={item.published_at}
+        tags={item.tags}
+      />
+    )
   }
 
   return (

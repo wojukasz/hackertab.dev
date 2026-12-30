@@ -3,6 +3,7 @@ import { BiCommentDetail } from 'react-icons/bi'
 import { MdAccessTime } from 'react-icons/md'
 import {
   CardItemWithActions,
+  DenseItem,
   CardCompactCounter,
   CardLink,
   CardMetaContainer,
@@ -18,6 +19,19 @@ import { format } from 'timeago.js'
 const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, analyticsTag } = props
   const { listingMode } = useUserPreferences()
+
+  if (listingMode === 'dense') {
+    return (
+      <DenseItem
+        item={item}
+        source={analyticsTag}
+        points={{ icon: <AiOutlineLike />, value: item.points_count, label: 'reactions' }}
+        comments={{ count: item.comments_count }}
+        publishedAt={item.published_at}
+        tags={item.tags}
+      />
+    )
+  }
 
   return (
     <CardItemWithActions
