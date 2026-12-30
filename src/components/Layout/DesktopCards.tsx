@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useMemo, useRef, useState } from 'react'
+import { Suspense, useLayoutEffect, useMemo, useState } from 'react'
 //import SortableList, { SortableItem } from 'react-easy-sort'
 import {
   DndContext,
@@ -9,7 +9,7 @@ import {
   useSensors,
 } from '@dnd-kit/core'
 import {
-  horizontalListSortingStrategy,
+  rectSortingStrategy,
   SortableContext,
   sortableKeyboardCoordinates,
   useSortable,
@@ -24,6 +24,7 @@ import { trackPageDrag } from 'src/lib/analytics'
 import { DesktopBreakpoint } from 'src/providers/DesktopBreakpoint'
 import { useUserPreferences } from 'src/stores/preferences'
 import { SelectedCard, SupportedCardType } from 'src/types'
+import { useCardsGrid } from './cardsGrid'
 
 type SortableItemProps = {
   id: string
@@ -77,17 +78,9 @@ export const DesktopCards = ({
   onContainerChange: (node: HTMLDivElement | null) => void
 }) => {
   const AVAILABLE_CARDS = [...SUPPORTED_CARDS, ...userCustomCards]
-  const { updateCardOrder } = useUserPreferences()
-  const cardsContainerRef = useRef<HTMLDivElement>(null)
+  const { updateCardOrder, maxVisibleCards, cardRows } = useUserPreferences()
+  const [container, setContainer] = useState<HTMLDivElement | null>(null)
   const [isDragging, setIsDragging] = useState(false)
-  const setCardsContainer = useCallback(
-    (node: HTMLDivElement | null) => {
-      cardsContainerRef.current = node
-      onContainerChange(node)
-    },
-    [onContainerChange]
-  )
-
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, {
@@ -134,19 +127,33 @@ export const DesktopCards = ({
       .filter(Boolean) as { id: string; card: SupportedCardType }[]
   }, [cards])
 
+  const grid = useCardsGrid(container, {
+    columns: maxVisibleCards,
+    rows: cardRows,
+    cardsCount: memoCards.length,
+  })
+  const hasGrid = grid !== null
+
+  // The cards are mounted once the grid is known, and the scroll buttons need to observe a card.
+  useLayoutEffect(() => {
+    onContainerChange(hasGrid ? container : null)
+    return () => onContainerChange(null)
+  }, [container, hasGrid, onContainerChange])
+
   return (
     <div
-      ref={setCardsContainer}
+      ref={setContainer}
       data-cards-container="true"
+      style={{ '--grid-columns': grid?.columns, '--grid-rows': grid?.rows } as React.CSSProperties}
       className={clsx(
-        'cards-track relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-x-auto overflow-y-hidden pt-5 md:pb-5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'cards-grid relative box-border h-full gap-[var(--cards-gap)] overflow-x-auto overflow-y-hidden pt-5 md:pb-5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         isDragging ? '[scroll-snap-type:none]' : '[scroll-snap-type:x_mandatory]'
       )}
     >
       <DndContext
         sensors={sensors}
         autoScroll={{
-          canScroll: (element) => element === cardsContainerRef.current,
+          canScroll: (element) => element === container,
           threshold: { x: 0.15, y: 0 },
         }}
         onDragCancel={() => setIsDragging(false)}
@@ -155,11 +162,12 @@ export const DesktopCards = ({
       >
         <SortableContext
           items={memoCards.map(({ id }) => id)}
-          strategy={horizontalListSortingStrategy}
+          strategy={rectSortingStrategy}
         >
-          {memoCards.map(({ id, card }, index) => {
-            return <SortableItem key={id} id={id} card={card} withAds={index === 0} />
-          })}
+          {grid &&
+            memoCards.map(({ id, card }, index) => {
+              return <SortableItem key={id} id={id} card={card} withAds={index === 0} />
+            })}
         </SortableContext>
       </DndContext>
     </div>

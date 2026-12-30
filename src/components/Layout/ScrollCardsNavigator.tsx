@@ -4,7 +4,7 @@ import { trackPageScroll } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 
 export const ScrollCardsNavigator = ({ container }: { container: HTMLDivElement | null }) => {
-  const { cards, maxVisibleCards } = useUserPreferences()
+  const { cards, maxVisibleCards, cardRows } = useUserPreferences()
   const [leftButtonVisible, setLeftButtonVisible] = useState(false)
   const [rightButtonVisible, setRightButtonVisible] = useState(false)
 
@@ -82,7 +82,7 @@ export const ScrollCardsNavigator = ({ container }: { container: HTMLDivElement 
 
   useEffect(() => {
     updateNavigationVisibility(container)
-  }, [container, cards, maxVisibleCards, updateNavigationVisibility])
+  }, [container, cards, maxVisibleCards, cardRows, updateNavigationVisibility])
 
   return (
     <div>

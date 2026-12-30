@@ -32,6 +32,7 @@ export type UserPreferencesState = {
   promptEngine: string
   promptEngines: SearchEngineType[]
   maxVisibleCards: number
+  cardRows: number
   cards: SelectedCard[]
   cardsSettings: Record<string, CardSettingsType>
   firstSeenDate: number
@@ -53,6 +54,7 @@ type UserPreferencesStoreActions = {
   followTag: (tag: Tag) => void
   unfollowTag: (tag: Tag) => void
   setMaxVisibleCards: (maxVisibleCards: number) => void
+  setCardRows: (cardRows: number) => void
   setCardSettings: (card: string, settings: CardSettingsType) => void
   clearCardSettingsLanguages: () => void
   setOccupation: (occupation: string | null) => void
@@ -80,6 +82,7 @@ export const useUserPreferences = create(
       layout: 'cards',
       cardsSettings: {},
       maxVisibleCards: 4,
+      cardRows: 1,
       theme: 'dark',
       onboardingCompleted: false,
       promptEngine: 'chatgpt',
@@ -143,6 +146,7 @@ export const useUserPreferences = create(
               ),
         })),
       setMaxVisibleCards: (maxVisibleCards: number) => set({ maxVisibleCards }),
+      setCardRows: (cardRows: number) => set({ cardRows }),
       setCardSettings: (card: string, settings: CardSettingsType) =>
         set((state) => ({
           cardsSettings: {

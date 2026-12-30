@@ -12,17 +12,12 @@ const { OnboardingModal } = lazyImport(() => import('src/features/onboarding'), 
 export const App = () => {
   const setDndOverlayVisible = useUiStore((state) => state.setDndOverlayVisible)
   const {
-    maxVisibleCards,
     onboardingCompleted,
     isDNDModeActive,
     layout,
     DNDDuration,
     setDNDDuration,
   } = useUserPreferences()
-
-  useLayoutEffect(() => {
-    document.documentElement.style.setProperty('--user-cards-count', maxVisibleCards.toString())
-  }, [maxVisibleCards])
 
   useEffect(() => {
     setupAnalytics()
